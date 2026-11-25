@@ -1,0 +1,20 @@
+// Icon set: Tabler icons via react-icons (MIT licence).
+export {
+  TbMap2 as IconMap, TbListDetails as IconList, TbLayoutDashboard as IconDashboard, TbClipboardCheck as IconReview,
+  TbBuildingWarehouse as IconWorkOrders, TbChecklist as IconInspection, TbChartBar as IconReports, TbHistory as IconHistory,
+  TbSettings as IconSettings, TbBell as IconBell, TbLogout as IconLogout, TbMenu2 as IconMenu, TbZoomIn as IconZoomIn,
+  TbZoomOut as IconZoomOut, TbArrowsMaximize as IconFullExtent, TbArrowBackUp as IconBack, TbArrowForwardUp as IconForward,
+  TbHandStop as IconPan, TbPointer as IconSelect, TbMarquee2 as IconBox, TbClearAll as IconClear, TbFilter as IconFilter,
+  TbFilterOff as IconFilterOff, TbStack2 as IconLayers, TbTable as IconTable, TbCurrentLocation as IconXY, TbSearch as IconSearch,
+  TbBuildingSkyscraper as IconBuilding, TbHelmet as IconProject, TbRuler2 as IconMeasure, TbWorld as IconStreetView, TbBolt as IconFlash,
+  TbRoute as IconReserve, TbCircleDot as IconManhole, TbDoorEnter as IconAccess, TbMessageChatbot as IconChat, TbX as IconClose,
+  TbCheck as IconCheck, TbAlertTriangle as IconWarning, TbInfoCircle as IconInfo, TbCircleCheck as IconGood, TbCircleX as IconBad,
+  TbLock as IconLock, TbLockOpen as IconUnlock, TbDownload as IconDownload, TbUpload as IconUpload, TbPaperclip as IconAttach,
+  TbSend as IconSend, TbRefresh as IconRefresh, TbUserPlus as IconUserPlus, TbUsers as IconUsers, TbMail as IconMail,
+  TbSpeakerphone as IconBroadcast, TbTool as IconTool, TbFileImport as IconImport, TbFileExport as IconExport, TbEye as IconEye,
+  TbPlus as IconPlus, TbTrash as IconTrash, TbChevronDown as IconDown, TbChevronUp as IconUp, TbSelector as IconSort, TbPrinter as IconPrint,
+  TbClock as IconClock, TbMapPin as IconPin, TbExternalLink as IconExternal, TbDatabaseImport as IconDataImport,
+  TbPhoto as IconPhoto, TbAdjustments as IconAdjust, TbFlag as IconFlag, TbBan as IconBan, TbCalendar as IconCalendar,
+  TbPencil as IconEdit, TbBarrierBlock as IconBlockage, TbSitemap as IconSitemap, TbClockExclamation as IconSla,
+  TbEyeOff as IconEyeOff, TbKey as IconKey, TbShieldLock as IconShield, TbArrowLeft as IconArrowLeft,
+} from "react-icons/tb";

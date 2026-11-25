@@ -1,0 +1,29 @@
+{
+  "name": "cra-dms-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CRA Duct Management System - web prototype (Operator portal + CRA Regulator portal) on ArcGIS Maps SDK for JavaScript",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-arcgis-assets.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test src/domain/__tests__/rules.test.js"
+  },
+  "dependencies": {
+    "@arcgis/core": "^4.32.0",
+    "@mapbox/shp-write": "^0.4.3",
+    "exceljs": "^4.4.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
+  }
+}
