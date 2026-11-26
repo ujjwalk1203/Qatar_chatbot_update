@@ -41,7 +41,9 @@ export const appConfig = {
       "DMS QNBN Users": "OPERATOR_USER:QNBN",
       "DMS Ashghal Contractors": "EXTERNAL_STAKEHOLDER",
     },
-    sessionTimeoutMinutes: 30,
+    // Sign out after this many minutes without activity; warn this many seconds before
+    sessionTimeoutMinutes: Number(env.VITE_SESSION_TIMEOUT_MINUTES) || 3,
+    sessionWarningSeconds: Number(env.VITE_SESSION_WARNING_SECONDS) || 30,
   },
 
   arcgis: {

@@ -202,7 +202,8 @@ when `VITE_AUTH_MODE=portal`).
 | Feature | How it behaves |
 |---|---|
 | Sign in | Wrong e-mail and wrong password give the same message. 5 wrong passwords lock the account for 15 minutes. |
-| Keep me signed in | Ticked: the session survives closing the browser for 7 days. Not ticked: it ends when the browser closes (at most 12 hours). The inactivity timeout still applies. |
+| Idle sign-out | After 3 minutes without mouse, keyboard or touch activity in any DMS tab the user is signed out ("You were signed out because the portal was idle for 3 minutes"). A countdown dialog appears 30 seconds before, with **Stay signed in**. A session left idle in a closed tab is not restored. Change with `VITE_SESSION_TIMEOUT_MINUTES` / `VITE_SESSION_WARNING_SECONDS`. |
+| Keep me signed in | Ticked: the session survives closing the browser for 7 days. Not ticked: it ends when the browser closes (at most 12 hours). The idle sign-out still applies. |
 | Forgot password? | Enter the e-mail → a 6-digit code is e-mailed (valid 10 minutes, 5 tries, new code after 60 seconds) → enter the code → choose a new password. All other sessions of the account are signed out. |
 | Change password | Key icon in the top bar. Other devices are signed out. |
 | New users | Administration → Users → Add user. The account has no password ("Password not set"); the user gets a code by e-mail, valid 24 hours, to choose one. **Send password code** sends a new one. |

@@ -71,7 +71,7 @@ export function LoginPage() {
             <span className="login-badge" aria-hidden="true"><IconShield size={20} /></span>
             <LanguageSwitch variant="full" />
           </div>
-          {notice && view === "signin" && <Notice tone="warning">{tx(notice)}</Notice>}
+          {notice && view === "signin" && <Notice tone="warning">{typeof notice === "string" ? tx(notice) : t(notice.text, notice.params)}</Notice>}
 
           {mode === "portal" ? (
             <SsoOnly />

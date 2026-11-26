@@ -99,6 +99,10 @@ const EN_PLURALS = {
   "{n} booked access window(s).": { one: "{n} booked access window.", other: "{n} booked access windows." },
   "{n} active work order(s).": { one: "{n} active work order.", other: "{n} active work orders." },
   "{n} conflict location(s) (blockages and locks).": { one: "{n} conflict location (blockages and locks).", other: "{n} conflict locations (blockages and locks)." },
+  "You were signed out because the portal was idle for {n} minute(s).": {
+    one: "You were signed out because the portal was idle for {n} minute.",
+    other: "You were signed out because the portal was idle for {n} minutes.",
+  },
 };
 let enRules = null;
 
