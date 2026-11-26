@@ -53,6 +53,7 @@ export function LoginPage() {
   const { mode, notice } = useAuth();
   const [view, setView] = useState("signin"); // signin | forgot | code | password | done
   const [email, setEmail] = useState("");
+  const [picked, setPicked] = useState(0); // counts demo-account clicks
   const [resetToken, setResetToken] = useState(null);
 
   return (
@@ -76,7 +77,7 @@ export function LoginPage() {
           {mode === "portal" ? (
             <SsoOnly />
           ) : view === "signin" ? (
-            <SignInForm email={email} setEmail={setEmail} onForgot={() => setView("forgot")} />
+            <SignInForm email={email} setEmail={setEmail} picked={picked} onForgot={() => setView("forgot")} />
           ) : view === "forgot" ? (
             <ForgotForm email={email} setEmail={setEmail} onSent={() => setView("code")} onBack={() => setView("signin")} />
           ) : view === "code" ? (
@@ -91,7 +92,12 @@ export function LoginPage() {
             </div>
           )}
         </div>
-        {mode === "demo" && view === "signin" && <DemoAccounts onPick={(u) => setEmail(u.email)} />}
+        {mode === "demo" && view === "signin" && <DemoAccounts
+            onPick={(u) => {
+              setEmail(u.email);
+              setPicked((n) => n + 1);
+            }}
+          />}
       </main>
     </div>
   );
@@ -112,7 +118,7 @@ function SsoOnly() {
   );
 }
 
-function SignInForm({ email, setEmail, onForgot }) {
+function SignInForm({ email, setEmail, picked, onForgot }) {
   const { signIn } = useAuth();
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
@@ -120,11 +126,13 @@ function SignInForm({ email, setEmail, onForgot }) {
   const [error, setError] = useState(null);
   const passRef = useRef(null);
 
-  // Demo accounts fill the e-mail; move to the password field
+  // Move to the password field when the e-mail is already filled in: on opening
+  // the form, or after clicking a demo account - never while the user is typing
+  // the e-mail (that used to jump to the password after the first letter).
   useEffect(() => {
     if (email && !password) passRef.current?.querySelector("input")?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [email]);
+  }, [picked]);
 
   const submit = async (e) => {
     e.preventDefault();
