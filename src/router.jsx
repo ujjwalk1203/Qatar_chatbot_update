@@ -24,6 +24,18 @@ export function useRoute() {
   );
 }
 
+/**
+ * Remove the #/page part of the address (used when signing out), so the
+ * address bar goes back to the plain site address. Replaces the current
+ * history entry instead of adding one.
+ */
+export function clearRoute() {
+  if (!window.location.hash) return;
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  snapshot = current();
+  listeners.forEach((l) => l());
+}
+
 export function navigate(to, { replace = false } = {}) {
   const target = to.startsWith("#") ? to : `#${to}`;
   if (replace) window.location.replace(target);

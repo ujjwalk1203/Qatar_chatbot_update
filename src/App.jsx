@@ -1,6 +1,7 @@
+import { useEffect, useRef } from "react";
 import { AuthProvider, useAuth } from "./auth/AuthContext.jsx";
 import { ToastProvider } from "./components/Toast.jsx";
-import { useRoute, matchPath, navigate } from "./router.jsx";
+import { useRoute, matchPath, navigate, clearRoute } from "./router.jsx";
 import { ROLES } from "./domain/constants.js";
 import { Shell } from "./features/common/Shell.jsx";
 import { LoginPage } from "./features/common/LoginPage.jsx";
@@ -41,6 +42,18 @@ const ROUTES = [
 function Router() {
   const { user, booting } = useAuth();
   const route = useRoute();
+
+  // When a signed-in user is signed out - by the Sign out button, the idle
+  // timeout, a suspended account or an ended session - drop the old page from
+  // the address bar, so it goes back to the plain site address.
+  const wasSignedIn = useRef(false);
+  useEffect(() => {
+    if (user) wasSignedIn.current = true;
+    else if (wasSignedIn.current && !booting) {
+      wasSignedIn.current = false;
+      clearRoute();
+    }
+  }, [user, booting]);
   if (booting) {
     return (
       <div className="boot" role="status">

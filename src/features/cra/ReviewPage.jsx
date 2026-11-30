@@ -89,7 +89,7 @@ function ReviewPanel({ req, user, state, mapRef }) {
     });
 
   return (
-    <aside className="workpanel" style={{ width: 500 }} aria-label={t("Review {id}", { id: req.id })}>
+    <aside className="workpanel wide" aria-label={t("Review {id}", { id: req.id })}>
       <header>
         <button className="icon-btn" aria-label={t("Back to queue")} onClick={() => navigate("/cra/queue")}>
           <IconBack size={18} className="flip-rtl" />

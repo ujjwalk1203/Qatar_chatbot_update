@@ -38,6 +38,7 @@ export const AR_AUTH = {
   "For your security, you will be signed out because the portal has been idle.": "حفاظًا على أمان حسابك، سيتم تسجيل خروجك لعدم النشاط في البوابة.",
   "Signing out in {time}": "تسجيل الخروج خلال {time}",
   "Stay signed in": "البقاء متصلًا",
+  "In design": "قيد التصميم",
   "Sign out now": "تسجيل الخروج الآن",
   "The code has expired or was entered wrongly too many times. Ask for a new code.": "انتهت صلاحية الرمز أو أُدخل خطأً مرات كثيرة. اطلب رمزًا جديدًا.",
   "This reset session has expired. Start again.": "انتهت جلسة إعادة التعيين. ابدأ من جديد.",

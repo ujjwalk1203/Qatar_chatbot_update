@@ -6,6 +6,7 @@ import { portalSignIn, portalSignOut } from "./portalAuth.js";
 import * as authApi from "./authApi.js";
 import { useIdleTimeout, markActive, clearActivity, idleExpired } from "./useIdleTimeout.js";
 import { SessionTimeoutDialog } from "../components/SessionTimeoutDialog.jsx";
+import { clearRoute } from "../router.jsx";
 
 // Authentication state for the app.
 //
@@ -136,6 +137,7 @@ export function AuthProvider({ children }) {
         await authApi.logout(reason);
       }
       clearActivity();
+      clearRoute(); // back to the plain address; the next user starts on their own home page
       if (reason === "timeout") showTimeoutNotice();
     },
     [user, showTimeoutNotice]

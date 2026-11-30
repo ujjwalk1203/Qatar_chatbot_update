@@ -22,6 +22,11 @@ export function Shell({ children, full }) {
   const { user, signOut } = useAuth();
   const state = useAppState();
   const route = useRoute();
+  const navRef = useRef(null);
+  // On phones and tablets the menu is a sideways strip: keep the current page's item in view
+  useEffect(() => {
+    navRef.current?.querySelector("a.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [route.path]);
   const [collapsed, setCollapsed] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const [changingPw, setChangingPw] = useState(false);
@@ -57,7 +62,7 @@ export function Shell({ children, full }) {
   }
 
   return (
-    <div className={`shell ${collapsed ? "nav-collapsed" : ""}`}>
+    <div className={`shell ${collapsed ? "nav-collapsed" : ""} ${full ? "map-page" : ""}`}>
       <header className="topbar">
         <button className="icon-btn" aria-label={t("Toggle navigation")} onClick={() => setCollapsed((c) => !c)}>
           <IconMenu size={20} />
@@ -94,7 +99,7 @@ export function Shell({ children, full }) {
           <IconLogout size={20} />
         </button>
       </header>
-      <nav className="sidenav" aria-label={t("Main")}>
+      <nav className="sidenav" ref={navRef} aria-label={t("Main")}>
         {(maintenanceNow || maintenanceSoon) && (
           <div className="alert warning small" style={{ margin: "4px 2px 8px" }}>
             <IconWarning size={16} style={{ flex: "none" }} />

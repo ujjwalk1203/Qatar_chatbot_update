@@ -198,6 +198,7 @@ table.data .filter-row .input { height: 28px; font-size: 12px; }
 .tooltip-right::after { left: -4px; }
 .tooltip kbd { font: inherit; font-size: 11px; font-weight: 600; min-width: 18px; padding: 0 5px; border-radius: 3px; text-align: center; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); }
 .workpanel { width: 440px; max-width: 100%; background: var(--surface); border-inline-start: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; z-index: 2; }
+.workpanel.wide { width: 500px; }
 .workpanel > header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .workpanel > header h2 { flex: 1; font-size: 15px; }
 .workpanel > .body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; flex: 1; }
@@ -350,3 +351,72 @@ code { font-family: ui-monospace, Consolas, monospace; background: var(--surface
 
 /* Idle sign-out warning */
 .session-countdown { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--warning); margin: 0; }
+
+/* Sign-in page: self-drawing duct network in the brand panel */
+/* The brand panel stays in view while the sign-in column scrolls */
+.login-side { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; overflow: hidden; }
+.login-net { margin: auto -40px 0; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+.login-net > svg { width: 100%; height: auto; max-height: 340px; min-height: 0; flex: 0 1 auto; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent); }
+.net-streets path { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.net-duct { fill: none; stroke-linecap: round; }
+.net-duct.ipl { stroke: rgba(255, 255, 255, 0.92); stroke-width: 2.4; }
+.net-duct.pda { stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; }
+.net-duct.pla { stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.8; stroke-dasharray: 4 5; }
+.login-net > svg .net-duct.ipl, .login-net > svg .net-duct.pda { stroke-dasharray: 1; stroke-dashoffset: 1; animation: net-draw 0.55s var(--d) cubic-bezier(0.45, 0, 0.25, 1) forwards; }
+.login-net > svg .net-duct.pla { opacity: 0; animation: net-fade 0.6s var(--d) forwards, net-march 3s calc(var(--d) + 0.6s) linear infinite; }
+.net-mh { fill: var(--maroon); stroke: #fff; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: net-pop 0.32s var(--d) cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.net-pulse { fill: #ffd23f; }
+.login-net-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-inline: 40px; font-size: 12px; opacity: 0.88; }
+.login-net-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.login-net-legend svg { width: 26px; height: 8px; overflow: visible; }
+@keyframes net-draw { to { stroke-dashoffset: 0; } }
+@keyframes net-fade { to { opacity: 1; } }
+@keyframes net-march { to { stroke-dashoffset: -18; } }
+@keyframes net-pop { to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .login-net > svg .net-duct.ipl, .login-net > svg .net-duct.pda, .login-net > svg .net-duct.pla, .login-net > svg .net-mh { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
+}
+@media (max-width: 860px) { .login-side { position: static; height: auto; } .login-net { display: none; } }
+@media (max-height: 620px) { .login-net { display: none; } }
+
+/* ---------- phones and tablets ---------- */
+/* Map pages: the request / review panel is a bottom sheet beside the tool rail, never under it */
+@media (max-width: 860px) {
+  .workpanel, .workpanel.wide { inset-block: auto 0; inset-inline: 0 52px; width: auto; height: 58%; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12); border-start-start-radius: 12px; border-start-end-radius: 12px; }
+  .floating { max-width: calc(100% - 24px); }
+  .floating > .body { max-height: 45vh; }
+  /* The menu becomes a swipeable strip; the faded edge shows there is more */
+  .sidenav { scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: linear-gradient(to left, transparent, #000 28px); mask-image: linear-gradient(to left, transparent, #000 28px); }
+  [dir="rtl"] .sidenav { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px); mask-image: linear-gradient(to right, transparent, #000 28px); }
+  .sidenav::-webkit-scrollbar { display: none; }
+  .sidenav a { scroll-snap-align: start; flex: none; }
+  .modal { max-height: 92dvh; }
+}
+/* Small phones */
+@media (max-width: 400px) {
+  .topbar { gap: 6px; padding: 0 8px; }
+  .page { padding: 12px 12px 28px; }
+  .page-head .btn { flex: 1 1 auto; }
+  .stat-row { grid-template-columns: minmax(0, 1fr); }
+}
+/* Touch screens: bigger targets, and 16px text in fields so iPhone Safari does not zoom in */
+@media (pointer: coarse) {
+  .btn { min-height: 40px; }
+  .btn.small { min-height: 34px; }
+  .icon-btn { min-width: 40px; min-height: 40px; }
+  .palette .icon-btn { width: 40px; height: 40px; }
+  .floating > header { touch-action: none; padding: 10px 12px; }
+  .chip button { padding: 4px 8px; }
+}
+@media (pointer: coarse) and (max-width: 1100px) {
+  .input, select.input, textarea.input, table.data .filter-row .input { font-size: 16px; }
+  .input, select.input { min-height: 40px; }
+}
+/* Tablets in landscape and small laptops: on map pages the menu shows icons only
+   and the side panel is narrower, so the map keeps enough room */
+@media (min-width: 861px) and (max-width: 1280px) {
+  .shell.map-page { grid-template-columns: 56px minmax(0, 1fr); }
+  .shell.map-page .sidenav .label, .shell.map-page .sidenav .group-label, .shell.map-page .sidenav .count { display: none; }
+  .workpanel { width: 380px; }
+  .workpanel.wide { width: 420px; }
+}

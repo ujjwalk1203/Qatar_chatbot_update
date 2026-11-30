@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LoginNetworkArt } from "./LoginNetworkArt.jsx";
 import { useAuth } from "../../auth/AuthContext.jsx";
 import { useAppState } from "../../hooks/useAppState.js";
 import { ROLES, OPERATORS } from "../../domain/constants.js";
@@ -63,7 +64,7 @@ export function LoginPage() {
         <h1>{t("Duct Management System")}</h1>
         <p>{t("Communications Regulatory Authority - government telecom duct infrastructure, from detailed design to in-service cables.")}</p>
         <p className="small">{t("Licensed operators view duct capacity and request space or manhole access. CRA reviews, approves and keeps the Utility Network record up to date.")}</p>
-        <div style={{ flex: 1 }} />
+        <LoginNetworkArt />
         <p className="small" style={{ opacity: 0.7 }}>{t("Prototype build - sample data for West Bay, Doha.")}</p>
       </aside>
       <main className="login-main">
