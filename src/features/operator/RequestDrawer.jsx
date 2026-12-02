@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../auth/AuthContext.jsx";
 import { useAppState } from "../../hooks/useAppState.js";
 import { api } from "../../services/api.js";
@@ -21,6 +21,16 @@ export function RequestDrawer({ request: r, onClose }) {
   const isRes = r.type === "DUCT_RESERVATION";
   const approved = isRes ? r.status === "RESERVED" : r.status === "APPROVED";
   const canCancel = ["SUBMITTED", "REVISION_REQUIRED"].includes(r.status) && !r.lockedBy;
+
+  // Esc closes the details (unless a dialog opened from here is still open - Esc closes that first)
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "Escape" || dialog || document.querySelector(".modal")) return;
+      onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dialog, onClose]);
 
   return (
     <aside className="drawer" aria-label={t("Request {id}", { id: r.id })}>

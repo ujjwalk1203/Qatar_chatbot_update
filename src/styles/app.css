@@ -265,6 +265,11 @@ table.data .filter-row .input { height: 28px; font-size: 12px; }
 .chat .msg { padding: 8px 10px; border-radius: 8px; font-size: 13px; max-width: 92%; }
 .chat .msg.me { align-self: flex-end; background: var(--maroon); color: #fff; }
 .chat .msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); }
+.chat .msg.muted { color: var(--muted); font-size: 12px; }
+.chat-badge { font-size: 11px; padding: 2px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); margin-inline-start: auto; }
+.chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chat-chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.chat-chip:hover { border-color: var(--maroon); color: var(--maroon); }
 .chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
 .login { min-height: 100%; display: grid; grid-template-columns: minmax(320px, 520px) 1fr; }
 .login-side { background: var(--maroon); color: #fff; padding: 48px 40px; display: flex; flex-direction: column; gap: 18px; }
@@ -384,6 +389,9 @@ code { font-family: ui-monospace, Consolas, monospace; background: var(--surface
 @media (max-width: 860px) {
   .workpanel, .workpanel.wide { inset-block: auto 0; inset-inline: 0 52px; width: auto; height: 58%; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12); border-start-start-radius: 12px; border-start-end-radius: 12px; }
   .floating { max-width: calc(100% - 24px); }
+  /* Panel buttons share the width and wrap instead of being pushed off the edge */
+  .workpanel > footer { flex-wrap: wrap; }
+  .workpanel > footer .btn { flex: 1 1 auto; }
   .floating > .body { max-height: 45vh; }
   /* The menu becomes a swipeable strip; the faded edge shows there is more */
   .sidenav { scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: linear-gradient(to left, transparent, #000 28px); mask-image: linear-gradient(to left, transparent, #000 28px); }

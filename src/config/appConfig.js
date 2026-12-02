@@ -67,6 +67,9 @@ export const appConfig = {
     survey123FormUrl: env.VITE_SURVEY123_FORM_URL || "",
     powerBiEmbedUrl: env.VITE_POWERBI_EMBED_URL || "",
     chatbotEndpoint: env.VITE_CHATBOT_ENDPOINT || "",
+    chatbotApiKey: env.VITE_CHATBOT_API_KEY || env.VITE_GEMINI_API_KEY || env.VITE_OPENAI_API_KEY || "",
+    chatbotProvider: env.VITE_CHATBOT_PROVIDER || (env.VITE_GEMINI_API_KEY ? "gemini" : env.VITE_OPENAI_API_KEY ? "openai" : ""),
+    chatbotModel: env.VITE_CHATBOT_MODEL || "",
   },
 
   // Demo data is kept in the browser so the prototype runs without a backend.

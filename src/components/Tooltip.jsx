@@ -92,11 +92,20 @@ export function Tooltip({ label, keyHint, placement: preferred = "start", childr
       <span
         ref={anchor}
         className="tip-anchor"
-        onMouseEnter={show}
-        onMouseLeave={hide}
-        onFocus={show}
+        // Touch taps do not open the tooltip (it would cover the panel the tap opens);
+        // mouse hover and keyboard focus still do.
+        onPointerEnter={(e) => e.pointerType !== "touch" && show()}
+        onPointerLeave={hide}
+        onFocus={(e) => {
+          try {
+            if (!e.target.matches(":focus-visible")) return;
+          } catch {
+            /* old browser: show anyway */
+          }
+          show();
+        }}
         onBlur={hide}
-        onMouseDown={hide}
+        onPointerDown={hide}
       >
         {children}
       </span>

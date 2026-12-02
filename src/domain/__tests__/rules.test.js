@@ -8,7 +8,8 @@ import { makeRequestId, validateAccessRequest, validateReservation, slaState, re
 import { addWorkingDays, rangesOverlap, toISODate, addDays } from "../dates.js";
 import { DEFAULT_RULES } from "../constants.js";
 import { visibleRequests, can } from "../permissions.js";
-import { parseQuery } from "../chat.js";
+import { parseQuery, answerQuery, buildChatContext } from "../chat.js";
+import { detectProvider, extractJson, normalizeIntent } from "../../services/chatbot.js";
 
 const rules = DEFAULT_RULES;
 const bore = (id, cables = [], subducts = []) => ({ id, diameterMm: 100, cables, subducts });
@@ -178,5 +179,48 @@ describe("chatbot intent parser", () => {
     const follow = parseQuery("only approved ones", first);
     assert.equal(follow.operator, "OOREDOO");
     assert.deepEqual(follow.statuses, ["RESERVED", "APPROVED"]);
+  });
+  test("parses summary and blockage intents", () => {
+    assert.equal(parseQuery("give me a summary").intent, "summary");
+    assert.equal(parseQuery("which ducts are locked?").intent, "conflicts");
+  });
+  test("buildChatContext isolates operator requests and answerQuery handles answer intent", () => {
+    const state = {
+      network: {
+        ducts: [{ assetId: "DS-0001", assetType: "DUCT", ductClass: "TRUNK", lengthM: 120, street: "Corniche", zone: 60 }],
+        manholes: [{ assetId: "MH-1001", assetType: "MANHOLE", mhType: "MAIN", street: "Corniche", zone: 60 }],
+      },
+      requests: [
+        { id: "O-DR-2026-00001", type: "DUCT_RESERVATION", status: "SUBMITTED", operator: "OOREDOO", ductIds: ["DS-0001"], manholeIds: ["MH-1001"] },
+        { id: "V-DR-2026-00001", type: "DUCT_RESERVATION", status: "APPROVED", operator: "VODAFONE", ductIds: ["DS-0001"], manholeIds: ["MH-1001"] },
+      ],
+      workOrders: [],
+      blockages: [],
+      rules: DEFAULT_RULES,
+    };
+    const ctx = buildChatContext(state, { role: "OPERATOR_USER", operator: "OOREDOO" });
+    assert.equal(ctx.visibleRequests.total, 1);
+    assert.equal(ctx.visibleRequests.recent[0].operator, "OOREDOO");
+
+    const ans = answerQuery({ intent: "answer", reply: "1 pending request found.", assetIds: ["DS-0001", "INVALID-99"] }, state, { role: "OPERATOR_USER", operator: "OOREDOO" });
+    assert.equal(ans.text, "1 pending request found.");
+    assert.deepEqual(ans.assetIds, ["DS-0001"]);
+  });
+  test("detectProvider infers Gemini, OpenAI, or endpoint", () => {
+    assert.equal(detectProvider({}), null);
+    assert.equal(detectProvider({ chatbotEndpoint: "https://example.com/chat" }), "endpoint");
+    assert.equal(detectProvider({ chatbotApiKey: "AIzaSyExampleKey" }), "gemini");
+    assert.equal(detectProvider({ chatbotApiKey: "sk-proj-example" }), "openai");
+    assert.equal(detectProvider({ chatbotApiKey: "custom-key", chatbotProvider: "openai" }), "openai");
+  });
+  test("handles malformed LLM intents, unknown statuses/operators, and fenced JSON safely", () => {
+    const emptyAns = answerQuery({ intent: "requests", statuses: ["BOGUS_STATUS"], operator: "UNKNOWN_OP" }, {}, { role: "CRA_REVIEWER" });
+    assert.equal(typeof emptyAns.text, "string");
+    assert.deepEqual(emptyAns.assetIds, []);
+
+    const extracted = extractJson("Here is the JSON:\n```json\n{\"intent\":\"asset\",\"assetIds\":[\"ds-0001\"]}\n```");
+    const norm = normalizeIntent(extracted);
+    assert.equal(norm.intent, "asset");
+    assert.deepEqual(norm.assetIds, ["DS-0001"]);
   });
 });

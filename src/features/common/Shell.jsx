@@ -144,7 +144,7 @@ function BellMenu({ notes, user, onClose }) {
       <header>
         <h3>{t("Notifications")}</h3>
         <button className="btn small ghost" onClick={() => api.markNotificationsRead(user, notes.map((n) => n.id))}>
-          {t("Mark all read")}
+          {t("Mark all as read")}
         </button>
       </header>
       <ul className="result-list" style={{ maxHeight: 380, overflow: "auto", padding: 6 }}>

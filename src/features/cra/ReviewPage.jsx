@@ -47,7 +47,8 @@ export function ReviewPage({ params }) {
 
   return (
     <MapWorkspace ref={mapRef} features={features} selection={selection} onSelectionChange={setSelection} symbologyModes={SYMBOLOGY} symbology={symbology} onSymbology={setSymbology}>
-      <ReviewPanel req={req} user={user} state={state} mapRef={mapRef} />
+      {/* key: a fresh panel per request, so tabs, remarks and the shown span never carry over */}
+      <ReviewPanel key={req.id} req={req} user={user} state={state} mapRef={mapRef} />
     </MapWorkspace>
   );
 }
@@ -148,7 +149,7 @@ function ReviewPanel({ req, user, state, mapRef }) {
           {tab === "section" && duct && (
             <>
               <div className="chips" style={{ marginBottom: 8 }}>
-                {req.ductIds.map((id) => (
+                {(req.ductIds || []).map((id) => (
                   <button key={id} className="chip" style={{ paddingInlineEnd: 8, cursor: "pointer", borderColor: id === ductId ? "var(--maroon)" : undefined }} onClick={() => { setDuctId(id); mapRef.current?.flash([id]); }}>
                     {id} {checks.byDuct[id] != null && <span className="muted">{Math.round(checks.byDuct[id])}%</span>}
                   </button>
@@ -161,7 +162,7 @@ function ReviewPanel({ req, user, state, mapRef }) {
           {tab === "layout" && mhId && (
             <>
               <div className="chips" style={{ marginBottom: 8 }}>
-                {req.manholeIds.map((id) => (
+                {(req.manholeIds || []).map((id) => (
                   <button key={id} className="chip" style={{ paddingInlineEnd: 8, cursor: "pointer", borderColor: id === mhId ? "var(--maroon)" : undefined }} onClick={() => { setMhId(id); mapRef.current?.flash([id]); }}>
                     {id}
                   </button>
